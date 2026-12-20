@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who owns this recommendation? (toy demo)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Who owns this recommendation?</h1>
+      <p class="sub">An AI suggests a reroute. What does the controller still have to find out?</p>
+    </div>
+    <p class="badge">Demo data only · not real aviation data · not a safety tool</p>
+  </header>
+
+  <div class="controls">
+    <div class="toggle" role="group" aria-label="Recommendation mode">
+      <button type="button" data-mode="opaque" aria-pressed="true">Opaque recommendation</button>
+      <button type="button" data-mode="accountable" aria-pressed="false">Accountable recommendation</button>
+    </div>
+    <button type="button" id="run" class="primary">Run scenario</button>
+  </div>
+
+  <main>
+    <section class="panel map-panel" aria-label="Demo airspace map">
+      <svg id="map" viewBox="0 0 600 400" role="img" aria-labelledby="map-desc">
+        <desc id="map-desc">Three demo flights, a weather advisory zone and, after a run, a suggested reroute.</desc>
+      </svg>
+      <ul class="legend">
+        <li><i class="k-route"></i>Current route</li>
+        <li><i class="k-suggest"></i>Suggested reroute</li>
+        <li><i class="k-weather"></i>Weather advisory</li>
+      </ul>
+      <p id="map-status" class="status" aria-live="polite"></p>
+    </section>
+
+    <div class="side">
+      <section class="panel" id="card" aria-live="polite"></section>
+      <section class="panel">
+        <div class="count-row">
+          <h2>Extra clarification steps</h2>
+          <strong id="step-count">–</strong>
+        </div>
+        <ul id="checklist"></ul>
+        <p id="flag" class="flag" hidden></p>
+      </section>
+    </div>
+  </main>
+
+  <noscript><p>This demo needs JavaScript.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>
